@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Ginoong Galan 💌✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8e2e7, #f1c4d0);
+            padding: 20px;
+            overflow-x: hidden;
+            /* Dagdag: Background sparkles */
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+
+        /* Pamagat sa itaas */
+        .title {
+            font-size: 28px;
+            color: #b0305a;
+            text-shadow: 1px 1px 4px rgba(176,48,90,0.2);
+            margin-bottom: 40px;
+            letter-spacing: 1.5px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Lugar ng Sobre */
+        .envelope-container {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.8s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 550px;
+            height: 250px; /* Default height kapag nakasara */
+            margin-bottom: 40px;
+        }
+
+        /* Ang Sobre */
+        .envelope {
+            width: 360px;
+            height: 230px;
+            position: absolute;
+            border-radius: 6px;
+            box-shadow: 0 15px 40px rgba(150, 50, 90, 0.25);
+            background-color: #f4c2d3;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+
+        /* Harap na bahagi ng sobre */
+        .envelope__front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85%;
+            background-color: #f4c2d3;
+            z-index: 4;
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* Takip ng Sobre */
+        .envelope__flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #e89fb8;
+            clip-path: polygon(0 0, 50% 50%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.7s ease, z-index 0.3s;
+            z-index: 5;
+        }
+
+        /* LIHAM - NASA LOOB MUNA */
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            width: 330px;
+            height: 190px;
+            background-color: #fff9fb;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.06);
+            padding: 20px;
+            border: 1px solid #f0d6e0;
+            z-index: 3;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Nilalaman ng Liham */
+        .letter-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto; /* Para pwedeng i-scroll kung maliit ang screen */
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar para sa Liham */
+        .letter-content::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background-color: #f1c4d0;
+            border-radius: 10px;
+        }
+
+        .letter p {
+            color: #4a2c3a;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .letter .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            font-weight: 500;
+            color: #b0305a;
+        }
+
+        /* Pindutan */
+        .open-btn {
+            padding: 15px 50px;
+            font-size: 16px;
+            background-color: #b0305a;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(176, 48, 90, 0.35);
+            transition: all 0.3s ease;
+            letter-spacing: 2.5px;
+            font-weight: bold;
+            position: relative;
+            z-index: 5;
+        }
+
+        .open-btn:hover {
+            background-color: #922448;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(176, 48, 90, 0.45);
+        }
+
+        /* EPEKTO KAPAG BINUKSAN */
+        .envelope-container.open {
+            height: auto; /* Hayaan siyang lumaki base sa sulat */
+            min-height: 500px;
+        }
+
+        .envelope-container.open .envelope__flap {
+            transform: rotateX(180deg);
+            background-color: #d67b9b;
+            z-index: 1; /* Bababa ang takip */
+        }
+
+        .envelope-container.open .letter {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: translate(0, 0) scale(1);
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            min-height: 480px;
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 25px 50px rgba(150, 50, 90, 0.2);
+            z-index: 10; /* Sasapaw sa ibabaw ng lahat */
+            padding: 40px;
+            margin: 20px 0;
+            border: 1px solid #e89fb8;
+        }
+
+        .envelope-container.open .envelope {
+            opacity: 0; /* Unti-unting mawawala ang sobre */
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        /* --- DAGDAG: Sparkles at Hearts Effects --- */
+
+        /* Container para sa decorations */
+        .decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 11; /* Sa ibabaw ng lahat */
+            opacity: 0;
+            transition: opacity 0.8s ease 0.4s; /* Magpapakita pagkatapos bumukas */
+        }
+
+        .envelope-container.open .decorations {
+            opacity: 1;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: gold;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0;
+            animation: sparkle-anim 2s infinite linear;
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #e04a7b;
+            transform: rotate(-45deg);
+            opacity: 0;
+            animation: heart-anim 3s infinite ease-out;
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #e04a7b;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -7.5px;
+            left: 0;
+        }
+        .heart::after {
+            left: 7.5px;
+            top: 0;
+        }
+
+        /* Animations */
+        @keyframes sparkle-anim {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes heart-anim {
+            0% { transform: scale(0) rotate(-45deg) translateY(0); opacity: 0; }
+            30% { transform: scale(1) rotate(-45deg) translateY(-20px); opacity: 0.8; }
+            100% { transform: scale(0.5) rotate(-45deg) translateY(-80px); opacity: 0; }
+        }
+
+        /* Pwesto ng decorations */
+        .sparkle1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .sparkle2 { top: 20%; right: 15%; animation-delay: 0.5s; width: 10px; height: 10px; }
+        .sparkle3 { bottom: 15%; left: 20%; animation-delay: 1s; }
+        .sparkle4 { bottom: 25%; right: 10%; animation-delay: 1.5s; width: 8px; height: 8px; }
+        .sparkle5 { top: 50%; left: 5%; animation-delay: 0.2s; width: 14px; height: 14px; }
+        .sparkle6 { bottom: 40%; right: 5%; animation-delay: 0.8s; }
+
+        .heart1 { top: 5%; left: 30%; animation-delay: 0s; }
+        .heart2 { top: 15%; right: 25%; animation-delay: 1s; width: 12px; height: 12px; }
+        .heart3 { bottom: 10%; left: 40%; animation-delay: 2s; }
+        .heart4 { bottom: 20%; right: 35%; animation-delay: 0.5s; width: 18px; height: 18px; }
+        .heart5 { top: 40%; left: 80%; animation-delay: 1.5s; }
+        .heart6 { bottom: 60%; left: 15%; animation-delay: 2.5s; width: 10px; height: 10px; }
+
+
+        /* Musika */
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">💌 Isang Liham Para Sa Iyo ✨</h1>
+
+    <div class="envelope-container" id="envelopeBox">
+        <div class="envelope">
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+        </div>
+
+        <!-- --- DAGDAG: Decorations Container --- -->
+        <div class="decorations">
+            <div class="sparkle sparkle1"></div>
+            <div class="sparkle sparkle2"></div>
+            <div class="sparkle sparkle3"></div>
+            <div class="sparkle sparkle4"></div>
+            <div class="sparkle sparkle5"></div>
+            <div class="sparkle sparkle6"></div>
+            <div class="heart heart1"></div>
+            <div class="heart heart2"></div>
+            <div class="heart heart3"></div>
+            <div class="heart heart4"></div>
+            <div class="heart heart5"></div>
+            <div class="heart heart6"></div>
+        </div>
+
+        <div class="letter">
+            <div class="letter-content">
+                <p>Minamahal kong Ginoong Galan,</p>
+
+                <p>Sa paglipas ng taon na puno ng saya at sakit; ikaw pa rin ang pipiliin ko. Dahil sa bawat paglubog at pag-angat ng araw ikaw pa rin ang mamahalin ko. Sa mga luhang pumatak, sa mga sakit na dinanas natin sa isa-t isa ikaw pa rin ang pipiliin ko sa lahat ng pagkakataon.</p>
+
+                <p>Mga araw man natin ay di na gaanong masaya, nasa baba man tayo ngayon; tandaan mo ang daang ito ay tinatahak natin nang sabay. Hindi ikaw at ako ang magkalaban. Sabay nating labanan ang problemang kinakaharap. Tumalikod man ako'y 'wag kang tatalikod; tumalikod ka ma'y hindi ako tatalikod. Dahil lumubog man satin ang isa tandaan mo na dapat may isa sa ating nakaangat na tutulong upang makabangon ulit.</p>
+
+                <p>Sa pamamagitan ng liham na ito, nais kong iparating sayo na mahal na mahal kita. Huwag mo sanang isipin na papalitan kita sapagkat hindi ganon kababaw ang pagmamahal ko sayo. Sa mga araw na hindi na natin kaya, sa mga araw na gusto na nating sumuko; iisa tayo.</p>
+
+                <p>Mahal na mahal kita. Te amo. Ich liebe dich. Je t'aime. I love you. Maligayang Limangpu't Dalwang Buwang pagmamahalan at awayan</p>
+
+                <p class="signature">Nagmamahal,<br>Binibining Zonio</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="open-btn" id="openButton">OPEN</button>
+
+    <audio id="bgMusic" loop>
+        <source src="mightbeyou.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const envelopeBox = document.getElementById('envelopeBox');
+        const openButton = document.getElementById('openButton');
+        const bgMusic = document.getElementById('bgMusic');
+        let isOpen = false;
+
+        openButton.addEventListener('click', function() {
+            if (!isOpen) {
+                envelopeBox.classList.add('open');
+                openButton.textContent = "CLOSE";
+                openButton.style.backgroundColor = '#7a203f';
+                bgMusic.currentTime = 0;
+                
+                bgMusic.play().catch(error => console.log("Audio play prevented:", error));
+                isOpen = true;
+            } else {
+                envelopeBox.classList.remove('open');
+                openButton.textContent = "OPEN";
+                openButton.style.backgroundColor = '#b0305a';
+                bgMusic.pause();
+                isOpen = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
